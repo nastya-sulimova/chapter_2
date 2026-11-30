@@ -38,7 +38,7 @@ function markProjectsWithOverdueTasks(arr) {
   return arr.map((item) => ({
     id: item.id,
     name: item.name,
-    hasOverdueTasks: hasOverdueTasks(projects[item.id - 1].tasks),
+    hasOverdueTasks: hasOverdueTasks(arr[arr.indexOf(item)].tasks),
   }));
 }
 
