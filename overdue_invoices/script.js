@@ -41,17 +41,20 @@ function getUsersWithOverdueInvoices(arr) {
   function overdueCounter(arr) {
     let counter = 0;
     for (let i = 0; i < arr.length; i++) {
-      arr[i].overdue === true ? counter++ : counter;
+      if (arr[i].overdue) counter++;
     }
     return counter;
   }
-  return arr
-    .filter((item) => item.invoices.some((item) => item.overdue === true))
-    .map((item) => ({
-      id: item.id,
-      name: item.name,
-      overdueCount: overdueCounter(arr[arr.indexOf(item)].invoices),
-    }));
+  return (
+    arr
+      // .filter((item) => item.invoices.some((item) => item.overdue))
+      .map((item) => ({
+        id: item.id,
+        name: item.name,
+        overdueCount: overdueCounter(item.invoices),
+      }))
+      .filter((userWithOverdueCount) => userWithOverdueCount.overdueCount > 0)
+  );
 }
 
 console.log(getUsersWithOverdueInvoices(users));

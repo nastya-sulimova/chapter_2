@@ -23,8 +23,11 @@ const role = "manager";
 
 function getMenuForRole(arr, userRole) {
   return arr
-    .filter((item) => item.roles.some((item) => item === userRole))
-    .map((item) => ({ label: item.title, path: item.path }));
+    .filter((item) => item.roles.some((role) => role === userRole))
+    .map((availableItem) => ({
+      label: availableItem.title,
+      path: availableItem.path,
+    }));
 }
 
 console.log(getMenuForRole(menuItems, role));

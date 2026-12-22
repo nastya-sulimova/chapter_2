@@ -41,7 +41,7 @@ const tasks = [
 
 //#2
 function groupTasksByStatus(arr) {
-  let objExpected = {};
+  const objExpected = {};
   for (let item of arr) {
     objExpected[item.status] = arr.filter((el) => el.status === item.status);
   }

@@ -27,7 +27,7 @@ const articles = [
 //     const expected = ["js", "frontend", "react"];
 
 function getPublishedArticleTags(arr) {
-  let articlesPublished = arr.filter((item) => item.published === true);
+  let articlesPublished = arr.filter((item) => item.published);
   let arrWithTags = [];
   for (let el of articlesPublished) {
     for (let i = 0; i < el.tags.length; i++) {
