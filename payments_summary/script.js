@@ -35,24 +35,40 @@ const payments = [
 
 // console.log(getPaymentsSummary(payments));
 
+// function getPaymentsSummary(arr) {
+//   let objExpected = {};
+//   function forReduce(sum, item) {
+//     return sum + item.amount;
+//   }
+//   let successTotal = arr
+//     .filter((item) => item.status === "success")
+//     .reduce(forReduce, 0);
+//   let failedTotal = arr
+//     .filter((item) => item.status === "failed")
+//     .reduce(forReduce, 0);
+//   objExpected.successTotal = successTotal;
+//   objExpected.failedTotal = failedTotal;
+//   return objExpected;
+// }
+
+// console.log(getPaymentsSummary(payments));
+
 function getPaymentsSummary(arr) {
-  let objExpected = {};
-  function forReduce(sum, item) {
-    return sum + item.amount;
-  }
-  let successTotal = arr
-    .filter((item) => item.status === "success")
-    .reduce(forReduce, 0);
-  let failedTotal = arr
-    .filter((item) => item.status === "failed")
-    .reduce(forReduce, 0);
-  objExpected.successTotal = successTotal;
-  objExpected.failedTotal = failedTotal;
-  return objExpected;
+  return arr.reduce(
+    (acc, payment) => {
+      return {
+        successTotal:
+          payment.status === "success"
+            ? acc.successTotal + payment.amount
+            : acc.successTotal,
+        failedTotal:
+          payment.status === "failed"
+            ? acc.failedTotal + payment.amount
+            : acc.failedTotal,
+      };
+    },
+    { successTotal: 0, failedTotal: 0 }
+  );
 }
 
 console.log(getPaymentsSummary(payments));
-
-/*работать работает, но оптимизировать повторяющийся код не получается
-если функцию для reduce создала, потому что она абсолютно одинаковая,
-то для фильтрации уже никак из-за разного значения свойства*/
